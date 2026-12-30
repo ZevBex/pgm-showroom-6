@@ -1,0 +1,38 @@
+#world.photoArt #hero7{height:74%;width:86%;border-radius:8px}
+#refine select:has(option:not([value=""]):checked),#sub:has(option:not([value=""]):checked){border-color:#567993;background:#ebf5ff}
+#refine label{flex:1 1 120px}
+#filters{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+#filters button{flex:none}
+#sub,#order{min-width:0}
+#grid .refine{min-width:0}
+#grid .refine select{max-width:196px;text-overflow:ellipsis}
+#grid #results.cards .frame img:first-child{width:88%;height:84%}
+#grid #results .frame img.cut{mix-blend-mode:normal;width:80%;height:77%;filter:drop-shadow(0 10px 8px #0a1a3422)}
+#results .desc small{line-height:1.45}
+#grid #results .desc b{overflow-wrap:anywhere}
+#quickForm{max-height:calc(100dvh - 18px);overflow:auto}
+#quickForm>div b{overflow-wrap:anywhere}
+#planBar select{min-width:0}
+.itemLink b{overflow-wrap:anywhere}
+.item7 textarea{min-height:38px}
+#modal[data-panel=list] .itemLink{gap:9px}
+#modal[data-panel=list] .itemLink b{font-size:13px}
+@media(max-width:1200px){
+ #categoryTools{gap:5px}
+ #grid .refine select{max-width:162px}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #grid .refine select{max-width:100%}
+ #categoryTools:has([data-action=packages]){width:auto;order:0}
+ #tourResults{padding:0 8px}
+ #refine label{min-width:0}
+ #refine select{font-size:12px}
+ #grid .catalogbar{gap:8px}
+ #grid .refine{gap:6px}
+ #grid .ghead h1{font-size:clamp(28px,7.6vw,38px)}
+}
+@media(max-width:380px){
+ #grid .ghead .recentLink{font-size:10px}
+ #grid .ghead>div{gap:6px}
+}
+

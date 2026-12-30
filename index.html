@@ -1,16 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PGM Golf — Digital Showroom 6.0</title>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PGM Golf — Digital Showroom 7.0 · Full Collection</title>
 <link rel="preload" href="sphere.webp" as="image">
-<link rel="stylesheet" href="design.css">
-<link rel="stylesheet" href="space.css"></head>
+<link rel="stylesheet" href="design.css?v=7.0">
+<link rel="stylesheet" href="space.css?v=7.0"><link rel="stylesheet" href="library.css?v=7.0"><link rel="stylesheet" href="v7.css?v=7.0"><link rel="stylesheet" href="studio.css?v=7.0"><link rel="stylesheet" href="full.css?v=7.0"></head>
 <body>
 <header>
  <button class="logo" data-action="home" aria-label="PGM Golf home"><i></i>PGM</button>
- <nav aria-label="Browse"><button data-action="show">Showroom</button><button data-action="grid">Collection</button></nav>
+ <nav aria-label="Browse"><button data-action="show" aria-pressed="true">Showroom</button><button data-action="grid" aria-pressed="false">Collection</button></nav>
  <div id="tools"></div>
 </header>
 <main>
@@ -28,9 +27,32 @@
   <div class="grass"></div>
  </div>
  <canvas id="fx" aria-hidden="true"></canvas>
- <section id="tee">
+ <section id="universe" hidden>
+ <div class="unav">
+  <button data-do="replay" class="backTee"><span data-icon="back"></span> Tee off</button>
+  <button data-action="allProducts">All products <span data-icon="right"></span></button>
+
+ </div>
+ <div id="system">
+  <button id="globe" aria-label="Open Product Universe" data-do="overview"><img id="hero7" alt="" draggable="false"></button>
+ </div>
+ <button class="circle productStep" data-do="prev" aria-label="Previous product" data-icon="back"></button>
+ <button class="circle productStep" data-do="next" aria-label="Next product" data-icon="forward"></button>
+ <div id="copy7">
+  <div class="kicker"><button id="categoryName" data-action="browseCategory"></button><span id="productType"></span></div>
+  <div aria-live="polite" aria-atomic="true"><h1 id="model7"></h1><p id="productName"></p></div>
+  <div class="ops" id="productOps"></div>
+ </div>
+ <div id="readout">
+  <button data-do="play" class="circle" aria-label="Play slideshow"></button>
+  <button data-do="choose" id="productIndex" aria-label="Browse showroom products"></button>
+  <button data-do="overview">Product Universe <span data-icon="arrow"></span></button>
+ </div>
+ <div class="planetBar"><div class="planetCaption"><span>Product categories</span><span>10 categories &nbsp; / &nbsp; 1,066 products</span></div><div class="planets" id="planets" role="group" aria-label="Product categories"></div></div>
+</section>
+<section id="tee">
   <div class="greeting">
-   <div class="eyebrow">Digital Showroom <em>6.0</em></div>
+   <div class="eyebrow">Digital Showroom <em>7.0</em></div>
    <h1>Tee off<span>.</span></h1>
    <p>Hold to build power. Release to launch.</p>
    <div class="start">
@@ -45,19 +67,23 @@
    <div><small>Landing zone</small><button class="destination" data-do="choose" aria-haspopup="dialog"></button></div>
    <button class="circle" data-do="prev" aria-label="Previous category" data-icon="back"></button><button class="circle" data-do="next" aria-label="Next category" data-icon="forward"></button>
   </div>
-  <div class="meta"><b>15</b> Products <i></i> <b>10</b> Categories</div>
+  <div class="meta"><b>1,066</b> Products <i></i> <b>10</b> Categories</div>
  </section>
  <section id="flight" hidden>
   <button class="skip" data-do="skip">Skip intro <span data-icon="right"></span></button>
   <div class="inflight"><small></small><h2></h2></div>
  </section>
- <section id="orbit" hidden>
-  <div class="scenehead"><button data-do="replay"><span data-icon="back"></span> Tee off</button><div class="eyebrow">Product universe</div><button class="destination" data-do="choose"></button></div>
+ <section id="orbit" hidden aria-label="Product Universe">
+  <div class="scenehead">
+   <button data-do="product"><span data-icon="back"></span> Product view</button>
+   <div class="eyebrow">Product Universe</div>
+   <button class="destination" data-do="choose" aria-haspopup="dialog"></button>
+  </div>
   <div class="depth"><div id="stars"></div></div>
-  <div id="overview"></div>
+  <div id="overview" aria-live="polite"></div>
  </section>
  <section id="lab" hidden>
-  <div class="scenehead"><button data-do="space"><span data-icon="back"></span> Universe</button><div class="eyebrow">Product lab</div><button class="destination" data-do="choose"></button></div>
+  <div class="scenehead"><button data-do="overview"><span data-icon="back"></span> Product Universe</button><div class="eyebrow">Product lab</div><button class="destination" data-do="choose"></button></div>
   <div id="insight"></div>
   <div id="specimen">
    <div class="scope"></div><img draggable="false" id="render" alt=""><canvas id="points"></canvas><div class="laser"></div>
@@ -67,7 +93,7 @@
  </section>
  <div id="deck" hidden>
   <button data-do="prev" class="circle" data-icon="left" aria-label="Previous product"></button>
-  <div class="numbers"><span id="num"></span> / 15</div>
+  <button class="numbers" data-do="choose" aria-label="Browse showroom products"><span id="num"></span> / <span id="tourTotal"></span></button>
   <div id="rail6"></div>
   <button data-do="next" class="circle" data-icon="right" aria-label="Next product"></button>
   <button id="auto" class="circle" data-do="play" aria-label="Play slideshow"></button>
@@ -77,19 +103,18 @@
 
  </section>
  <section id="grid" hidden>
-  <div class="ghead"><div><div class="kicker">PGM GOLF &nbsp; / &nbsp; 2026</div><h1>Collection <sup>15</sup></h1></div>
+  <div class="ghead"><div><div class="kicker">PGM GOLF &nbsp; / &nbsp; 2026</div><h1>Collection <sup>1,066</sup></h1></div>
    <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search model or feature" aria-label="Search products"></label>
   </div>
-  <div id="filters"></div>
-  <div class="catalogbar"><strong id="count" aria-live="polite"></strong><div class="layouts"><button data-action="cards" aria-label="Grid view" data-icon="tiles"></button><button data-action="rows" aria-label="List view" data-icon="rows"></button></div></div>
-  <div id="results"></div>
-  <footer>PGM GOLF &nbsp; / &nbsp; DIGITAL SHOWROOM 6.0 <button data-action="top">Back to top ↑</button></footer>
+  <div id="filters"></div><div id="refine"></div>
+  <div class="catalogbar"><strong id="count" aria-live="polite"></strong><div class="refine"><select id="sub" aria-label="Product type" hidden></select><select id="order" aria-label="Sort by"></select><div id="categoryTools"></div><button id="tourResults" class="link" data-action="tourResults">Show in showroom <span data-icon="arrow"></span></button></div><div class="layouts"><button data-action="cards" aria-label="Grid view" data-icon="tiles"></button><button data-action="rows" aria-label="List view" data-icon="rows"></button></div></div>
+  <div id="results"></div><div id="pages"></div>
+  <footer>PGM GOLF &nbsp; / &nbsp; DIGITAL SHOWROOM 7.0 <button data-action="top">Back to top ↑</button></footer>
  </section>
 </main>
 <dialog id="modal" aria-labelledby="mtitle"></dialog>
 <dialog id="zoom" aria-label="Enlarged product photo"></dialog>
 <div id="notice" role="status"></div>
-<script src="catalog.js"></script>
-<script src="rooms.js"></script>
-<script src="textures.js"></script><script src="app.js"></script><script src="space.js"></script>
+<script src="data.js?v=7.0"></script><script src="highlights.js?v=7.0"></script><script src="library.js?v=7.0"></script>
+<script src="app.js?v=7.0"></script><script src="universe.js?v=7.0"></script><script src="studio.js?v=7.0"></script><script src="space.js?v=7.0"></script><script defer src="jszip.min.js?v=7.0"></script><script defer src="pdf-lib.min.js?v=7.0"></script><script defer src="export.js?v=7.0"></script>
 </body></html>
