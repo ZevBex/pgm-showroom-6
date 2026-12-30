@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PGM Golf — Digital Showroom 6.0</title>
+<link rel="preload" href="sphere.webp" as="image">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="space.css"></head>
+<body>
+<header>
+ <button class="logo" data-action="home" aria-label="PGM Golf home"><i></i>PGM</button>
+ <nav aria-label="Browse"><button data-action="show">Showroom</button><button data-action="grid">Collection</button></nav>
+ <div id="tools"></div>
+</header>
+<main>
+ <section id="show" aria-label="Product showroom">
+<div id="world" data-view="tee">
+ <div class="horizon"></div>
+ <div id="course">
+  <div class="scenery"></div>
+  <div class="vignette"></div>
+  <div class="pin">
+   <div class="dial"><div></div></div>
+   <div class="peg"></div>
+   <img id="sphere" draggable="false" src="sphere.webp" alt="PGM golf ball">
+  </div>
+  <div class="grass"></div>
+ </div>
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <section id="tee">
+  <div class="greeting">
+   <div class="eyebrow">Digital Showroom <em>6.0</em></div>
+   <h1>Tee off<span>.</span></h1>
+   <p>Hold to build power. Release to launch.</p>
+   <div class="start">
+    <button id="hit" class="launch" aria-label="Hold to swing" aria-keyshortcuts="Space">
+     <i></i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="21" r="4" fill="currentColor"/><path d="M4 28h8M8 13Q15 0 28 10M22 11l6-1-1-6"/></svg><span>Hold to swing</span>
+    </button>
+    <button class="skip" data-do="skip">Skip intro <span data-icon="right"></span></button>
+   </div>
+  </div>
+  <div class="dest">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 21V3l13 4-13 5M3 21h6"/></svg>
+   <div><small>Landing zone</small><button class="destination" data-do="choose" aria-haspopup="dialog"></button></div>
+   <button class="circle" data-do="prev" aria-label="Previous category" data-icon="back"></button><button class="circle" data-do="next" aria-label="Next category" data-icon="forward"></button>
+  </div>
+  <div class="meta"><b>15</b> Products <i></i> <b>10</b> Categories</div>
+ </section>
+ <section id="flight" hidden>
+  <button class="skip" data-do="skip">Skip intro <span data-icon="right"></span></button>
+  <div class="inflight"><small></small><h2></h2></div>
+ </section>
+ <section id="orbit" hidden>
+  <div class="scenehead"><button data-do="replay"><span data-icon="back"></span> Tee off</button><div class="eyebrow">Product universe</div><button class="destination" data-do="choose"></button></div>
+  <div class="depth"><div id="stars"></div></div>
+  <div id="overview"></div>
+ </section>
+ <section id="lab" hidden>
+  <div class="scenehead"><button data-do="space"><span data-icon="back"></span> Universe</button><div class="eyebrow">Product lab</div><button class="destination" data-do="choose"></button></div>
+  <div id="insight"></div>
+  <div id="specimen">
+   <div class="scope"></div><img draggable="false" id="render" alt=""><canvas id="points"></canvas><div class="laser"></div>
+   <button data-action="feature" id="hotspot"><i></i><span></span><span data-icon="arrow"></span></button>
+  </div>
+  <div id="layers"><button data-do="layer" data-k="0">Product</button><button data-do="layer" data-k="1">Particles</button><button data-do="layer" data-k="2">Outline</button></div>
+ </section>
+ <div id="deck" hidden>
+  <button data-do="prev" class="circle" data-icon="left" aria-label="Previous product"></button>
+  <div class="numbers"><span id="num"></span> / 15</div>
+  <div id="rail6"></div>
+  <button data-do="next" class="circle" data-icon="right" aria-label="Next product"></button>
+  <button id="auto" class="circle" data-do="play" aria-label="Play slideshow"></button>
+ </div>
+ <button class="full" data-action="full" aria-label="Fullscreen" data-icon="full"></button>
+</div>
+
+ </section>
+ <section id="grid" hidden>
+  <div class="ghead"><div><div class="kicker">PGM GOLF &nbsp; / &nbsp; 2026</div><h1>Collection <sup>15</sup></h1></div>
+   <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search model or feature" aria-label="Search products"></label>
+  </div>
+  <div id="filters"></div>
+  <div class="catalogbar"><strong id="count" aria-live="polite"></strong><div class="layouts"><button data-action="cards" aria-label="Grid view" data-icon="tiles"></button><button data-action="rows" aria-label="List view" data-icon="rows"></button></div></div>
+  <div id="results"></div>
+  <footer>PGM GOLF &nbsp; / &nbsp; DIGITAL SHOWROOM 6.0 <button data-action="top">Back to top ↑</button></footer>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="mtitle"></dialog>
+<dialog id="zoom" aria-label="Enlarged product photo"></dialog>
+<div id="notice" role="status"></div>
+<script src="catalog.js"></script>
+<script src="rooms.js"></script>
+<script src="textures.js"></script><script src="app.js"></script><script src="space.js"></script>
+</body></html>
